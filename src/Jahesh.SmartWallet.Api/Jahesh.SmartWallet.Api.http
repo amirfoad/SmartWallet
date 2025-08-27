@@ -1,0 +1,6 @@
+@Jahesh.SmartWallet.Api_HostAddress = http://localhost:5241
+
+GET {{Jahesh.SmartWallet.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

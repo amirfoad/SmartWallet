@@ -1,0 +1,36 @@
+trigger:
+  - Feat/Develop
+
+pool:
+  name: SmartWallet
+
+variables:
+  DOCKER_COMPOSE_FILE: docker-compose.yml
+
+stages:
+- stage: Deploy
+  displayName: '🚀 Build & Run SmartWallet'
+  jobs:
+  - job: ComposeJob
+    displayName: '🔧 Docker Compose'
+    steps:
+
+    - task: DockerCompose@0
+      displayName: '🧯 Docker Compose Down'
+      inputs:
+        containerregistrytype: 'Container Registry'
+        dockerComposeFile: $(DOCKER_COMPOSE_FILE)
+        action: 'Run a Docker Compose command'
+        dockerComposeCommand: 'down'
+
+    - task: DockerCompose@0
+      displayName: '🚀 Docker Compose Up (Build & Run)'
+      inputs:
+        containerregistrytype: 'Container Registry'
+        dockerComposeFile: $(DOCKER_COMPOSE_FILE)
+        action: 'Run a Docker Compose command'
+        dockerComposeCommand: 'up -d --build'
+
+    - script: |
+        echo "✅ Project should now be available at: http://localhost:8089 or http://172.16.0.24:8089"
+      displayName: '✅ Final Info'

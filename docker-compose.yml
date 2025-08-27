@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  smartwallet-api:
+    build:
+      context: .
+      dockerfile: src/Jahesh.SmartWallet.Api/Dockerfile
+    ports:
+      - "8089:5241"
+    container_name: jahesh-smartwallet-api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    networks:
+      - jahesh-network
+
+networks:
+  jahesh-network:
+    driver: bridge

@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Middlewares\**" />
+    <EmbeddedResource Remove="Middlewares\**" />
+    <None Remove="Middlewares\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ErrorOr" Version="2.0.1" />
+    <PackageReference Include="Mediator.Abstractions" Version="2.1.7" />
+    <PackageReference Include="Mediator.SourceGenerator" Version="2.1.7">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="9.0.4" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+    <PackageReference Include="PersianDate" Version="3.5.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Jahesh.SmartWallet.Domain\Jahesh.SmartWallet.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Contracts\RuleValidator\" />
+    <Folder Include="Models\TransactionModels\" />
+    <Folder Include="Models\WalletModels\Commands\Purchase\" />
+    <Folder Include="Models\WalletModels\Queries\WalletGetBalance\" />
+  </ItemGroup>
+
+</Project>
